@@ -32,6 +32,7 @@
     syntaxHighlighting = {
       enable = true;
       styles = {
+        comment = "italic";
         path = "none";
         path_prefix = "none";
       };
