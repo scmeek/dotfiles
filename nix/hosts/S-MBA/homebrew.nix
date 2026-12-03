@@ -11,6 +11,7 @@
     "discord"
     "libreoffice"
     "netnewswire"
+    "nordvpn"
     "projectlibre"
     "tor-browser"
     "whatsapp"
