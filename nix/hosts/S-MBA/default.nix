@@ -28,15 +28,30 @@
   users.users.sean.home = "/Users/sean";
   home-manager.users.sean = ./home.nix;
 
-  fonts.packages = with pkgs.nerd-fonts; [
-    fira-code
-    fira-mono
-    hack
-    iosevka
-    sauce-code-pro
-    terminess-ttf
-    victor-mono
-  ];
+  fonts.packages =
+    let
+      openmono = pkgs.stdenvNoCC.mkDerivation rec {
+        pname = "openmono";
+        version = "1.001";
+        src = pkgs.fetchzip {
+          url = "https://github.com/anomalyco/openmono/releases/download/v${version}/OpenMono-${version}.zip";
+          hash = "sha256-5L4m2udoI+ZI7tLI3MQmxqYR55BJtZJnUBElMD1RwhM=";
+        };
+        installPhase = ''
+          install -Dm644 -t $out/share/fonts/truetype ttf/*.ttf
+        '';
+      };
+    in
+    [ openmono ]
+    ++ (with pkgs.nerd-fonts; [
+      fira-code
+      fira-mono
+      hack
+      iosevka
+      sauce-code-pro
+      terminess-ttf
+      victor-mono
+    ]);
 
   nix-homebrew = {
     user = "sean";
