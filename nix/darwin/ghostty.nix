@@ -1,6 +1,8 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
+  fonts.packages = [ pkgs.nerd-fonts.monaspace ];
+
   homebrew.casks = [
     {
       name = "ghostty@tip";
@@ -17,6 +19,12 @@
         settings = {
           background-opacity = 0.9;
           confirm-close-surface = false;
+          font-family = "MonaspiceNe Nerd Font";
+          font-style = "Light";
+          font-family-italic = "MonaspiceRn Nerd Font";
+          font-style-italic = "Light";
+          font-family-bold-italic = "MonaspiceXe Nerd Font";
+          font-style-bold-italic = "Light";
           command = "/bin/sh -lc 'if command -v tmux >/dev/null 2>&1; then exec tmux new-session -A -s main; else exec zsh -l; fi'";
           macos-titlebar-style = "hidden";
           macos-window-shadow = false;
