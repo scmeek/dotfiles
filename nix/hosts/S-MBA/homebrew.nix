@@ -9,6 +9,7 @@
     # Productivity and communication
     "brave-browser"
     "discord"
+    "element"
     "libreoffice"
     "netnewswire"
     "nordvpn"
