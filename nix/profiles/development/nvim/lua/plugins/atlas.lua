@@ -56,8 +56,6 @@ return {
         compact = true,
         lsp = {
           enabled = true,
-          dir = nil,
-          link = {},
         },
         explorer = {
           grouped = true,
@@ -69,6 +67,10 @@ return {
           focus_on_select = false,
           ignore = { ".git/**", ".jj/**" },
         },
+      },
+      worktree = {
+        dir = nil,
+        link = {},
       },
       repo_config = {
         paths = {},
