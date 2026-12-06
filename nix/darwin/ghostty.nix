@@ -17,7 +17,7 @@
         package = null;
         enableZshIntegration = false;
         settings = {
-          background-opacity = 0.9;
+          background-opacity = 0.96;
           confirm-close-surface = false;
           font-family = "MonaspiceNe Nerd Font";
           font-style = "Light";
