@@ -14,6 +14,7 @@
     "netnewswire"
     "nordvpn"
     "projectlibre"
+    "thunderbird"
     "tor-browser"
     "whatsapp"
     "zoom"
