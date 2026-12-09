@@ -41,7 +41,10 @@ in
       };
     };
 
-    programs.zsh.shellAliases.oc = "opencode";
+    programs.zsh.shellAliases = {
+      jsut = "just";
+      oc = "opencode";
+    };
 
     home.sessionVariables = {
       AWS_SHARED_CREDENTIALS_FILE = "${config.xdg.configHome}/aws/credentials";
