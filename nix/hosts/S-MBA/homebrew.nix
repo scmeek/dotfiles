@@ -3,6 +3,7 @@
 {
   homebrew.masApps = {
     "GoPro Webcam" = 6477835262;
+    "NepTunes for Last.fm" = 1006739057;
   };
 
   homebrew.casks = [
