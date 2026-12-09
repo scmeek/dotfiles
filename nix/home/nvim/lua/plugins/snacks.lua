@@ -55,7 +55,7 @@ return {
       sources = {
         explorer = {
           hidden = true,
-          ignored = true,
+          ignored = false,
         },
         files = vim.tbl_extend("force", search_source(), { cmd = "rg" }),
         grep = search_source(),
