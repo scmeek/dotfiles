@@ -3,10 +3,11 @@
 {
   home.sessionVariables.NVIM_ENABLE_COPILOT = "0";
 
-  programs.neovim.extraPackages = [ pkgs.black ];
-
   # Host specs require the profile spec from lua/config and modify it.
   xdg.configFile = {
+    # Absolute path, since pyenv shims or venvs earlier on PATH can shadow
+    # the black provided via programs.neovim.extraPackages.
+    "nvim/lua/config/black.lua".text = ''return "${lib.getExe pkgs.black}"'';
     "nvim/lua/config/atlas.lua".source = ../../../profiles/development/nvim/lua/plugins/atlas.lua;
     "nvim/lua/plugins/atlas.lua".source = lib.mkForce ./plugins/atlas.lua;
     "nvim/lua/config/conform-development.lua".source =

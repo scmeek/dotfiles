@@ -6,6 +6,11 @@ spec.opts = function(plugin, opts)
   profile_opts(plugin, opts)
   opts.formatters_by_ft.python =
     { "ruff_organize_imports", "black", lsp_format = "never" }
+  opts.formatters.black = vim.tbl_deep_extend(
+    "force",
+    opts.formatters.black or {},
+    { command = require("config.black") }
+  )
 end
 
 return {
