@@ -5,7 +5,7 @@ return {
     local formatters = {
       c = { "clang_format" },
       cpp = { "clang_format" },
-      python = { "isort", "black" },
+      python = { "ruff_organize_imports", "ruff_format" },
       rust = { "rustfmt", lsp_format = "fallback" },
       toml = { "taplo" },
     }

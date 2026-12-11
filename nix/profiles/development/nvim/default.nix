@@ -36,13 +36,12 @@ in
   ];
 
   programs.neovim.extraPackages = with pkgs; [
-    black
     clang-tools
     docker-client
-    isort
     pyright
     python3Packages.debugpy
     prettier
+    ruff
     rustupWithAnalyzer
     taplo
     typescript-language-server

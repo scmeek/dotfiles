@@ -5,6 +5,7 @@ return {
     servers = {
       clangd = { mason = false },
       pyright = { mason = false },
+      ruff = { mason = false },
       taplo = { mason = false },
       yamlls = { mason = false },
     },
