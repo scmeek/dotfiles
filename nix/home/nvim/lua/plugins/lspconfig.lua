@@ -1,8 +1,11 @@
 return {
   "neovim/nvim-lspconfig",
   optional = true,
-  -- Nix supplies these servers; LazyVim still configures and enables them.
   opts = {
+    diagnostics = {
+      virtual_text = false,
+      virtual_lines = { current_line = true },
+    },
     servers = { lua_ls = { mason = false }, bashls = { mason = false } },
   },
 }
