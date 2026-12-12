@@ -25,6 +25,7 @@ return {
       "eslint-lsp",
       "html-lsp",
       "tailwindcss-language-server",
+      "wgsl-analyzer",
     })
   end,
 }

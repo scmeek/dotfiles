@@ -7,6 +7,7 @@ return {
       pyright = { mason = false },
       ruff = { mason = false },
       taplo = { mason = false },
+      wgsl_analyzer = {},
       yamlls = { mason = false },
     },
   },
