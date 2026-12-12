@@ -1,5 +1,10 @@
 { ... }:
 
 {
-  homebrew.casks = [ "gpg-suite" ];
+  homebrew.casks = [
+    {
+      name = "gpg-suite";
+      greedy = false;
+    }
+  ];
 }

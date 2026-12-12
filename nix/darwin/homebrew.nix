@@ -10,6 +10,7 @@
     enable = true;
     enableZshIntegration = true;
     global.autoUpdate = false;
+    greedyCasks = true;
 
     brews = [ "mas" ];
 

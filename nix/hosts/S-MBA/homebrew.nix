@@ -8,16 +8,31 @@
 
   homebrew.casks = [
     # Productivity and communication
-    "brave-browser"
-    "discord"
+    {
+      name = "brave-browser";
+      greedy = false;
+    }
+    {
+      name = "discord";
+      greedy = false;
+    }
     "element"
     "libreoffice"
     "netnewswire"
-    "nordvpn"
+    {
+      name = "nordvpn";
+      greedy = false;
+    }
     "projectlibre"
     "tor-browser"
-    "whatsapp"
-    "zoom"
+    {
+      name = "whatsapp";
+      greedy = false;
+    }
+    {
+      name = "zoom";
+      greedy = false;
+    }
 
     # Creative tools and publishing
     "blender"
@@ -29,11 +44,20 @@
     "vlc"
 
     # Games
-    "battle-net"
-    "steam"
+    {
+      name = "battle-net";
+      greedy = false;
+    }
+    {
+      name = "steam";
+      greedy = false;
+    }
 
     # Hardware, local services, and other tools
-    "macfuse"
+    {
+      name = "macfuse";
+      greedy = false;
+    }
     "ollama-app"
     "openmtp"
     "qflipper"

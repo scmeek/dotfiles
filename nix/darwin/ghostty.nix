@@ -3,12 +3,7 @@
 {
   fonts.packages = [ pkgs.nerd-fonts.monaspace ];
 
-  homebrew.casks = [
-    {
-      name = "ghostty@tip";
-      greedy = true;
-    }
-  ];
+  homebrew.casks = [ "ghostty@tip" ];
 
   home-manager.sharedModules = [
     {

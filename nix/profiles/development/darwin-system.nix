@@ -6,6 +6,9 @@
   homebrew.casks = [
     "dbeaver-community"
     "fork"
-    "orbstack"
+    {
+      name = "orbstack";
+      greedy = false;
+    }
   ];
 }
