@@ -13,6 +13,8 @@
 
     brews = [ "mas" ];
 
+    casks = [ "raycast" ];
+
     masApps = {
       "1Blocker" = 1365531024;
       Devly = 6759269801;

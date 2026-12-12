@@ -9,7 +9,6 @@
   ];
 
   home.packages = [
-    pkgs.raycast
     pkgs.darwin.trash
   ];
 }
