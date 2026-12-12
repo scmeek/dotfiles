@@ -29,7 +29,7 @@
           macos-titlebar-style = "hidden";
           macos-window-shadow = false;
           shell-integration-features = "ssh-env,ssh-terminfo";
-          window-padding-x = 0;
+          window-padding-x = 2;
           window-padding-y = 0;
         };
       };
