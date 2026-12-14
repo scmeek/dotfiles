@@ -21,6 +21,8 @@ map("n", "<leader>\\", "<C-W>v", { desc = "Split vertical" })
 map("v", "<", "<gv", { desc = "Decrease indent" })
 map("v", ">", ">gv", { desc = "Increase indent" })
 map("i", "<M-BS>", "<Esc>cvb", { desc = "Backspace entire word" })
+map("n", "Q", "q", { desc = "Record macro" })
+map("n", "q", "<Nop>")
 
 -- Movement
 map("n", "}", "}", { desc = "Move to next paragraph", noremap = false })

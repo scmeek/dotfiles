@@ -34,6 +34,13 @@ user_command("ToggleVerboseLogging", function()
   end
 end, {})
 
+autocmd("RecordingEnter", {
+  group = vim.api.nvim_create_augroup("Notify recording", { clear = true }),
+  callback = function()
+    vim.notify("Recording @" .. vim.fn.reg_recording())
+  end,
+})
+
 autocmd("FileType", {
   group = vim.api.nvim_create_augroup("Disable spell", { clear = true }),
   pattern = {
