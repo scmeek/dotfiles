@@ -43,12 +43,7 @@ return {
     opts.formatters.prettier =
       vim.tbl_deep_extend("force", opts.formatters.prettier or {}, {
         -- Primarily for markdown
-        prepend_args = {
-          "--prose-wrap",
-          "always",
-          "--config-precedence",
-          "prefer-file",
-        },
+        prepend_args = { "--prose-wrap", "always" },
       })
 
     opts.formatters.rustfmt =
