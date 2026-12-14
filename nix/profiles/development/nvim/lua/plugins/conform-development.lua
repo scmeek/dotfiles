@@ -33,10 +33,23 @@ return {
       formatters[filetype] = { "prettier" }
     end
 
+    formatters.markdown = { "prettier", "markdownlint-cli2" }
+
     opts.formatters_by_ft =
       vim.tbl_deep_extend("force", opts.formatters_by_ft or {}, formatters)
 
     opts.formatters = opts.formatters or {}
+
+    opts.formatters.prettier =
+      vim.tbl_deep_extend("force", opts.formatters.prettier or {}, {
+        -- Primarily for markdown
+        prepend_args = {
+          "--prose-wrap",
+          "always",
+          "--config-precedence",
+          "prefer-file",
+        },
+      })
 
     opts.formatters.rustfmt =
       vim.tbl_deep_extend("force", opts.formatters.rustfmt or {}, {
