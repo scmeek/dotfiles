@@ -44,16 +44,26 @@ return {
   },
   opts = {
     -- Alt+h toggles hidden files; Alt+i toggles ignored files.
+    -- Key hints go in a short footer instead of the default header; the
+    -- title flags (" h ", " i ") show the current toggle state.
     files = {
       cmd = "rg --files --hidden --sort=path --color=never " .. rg_exclude,
-      fzf_opts = { ["--tiebreak"] = "index" },
+      headers = false,
+      fzf_opts = {
+        ["--tiebreak"] = "index",
+        ["--footer"] = "alt-h hidden · alt-i ignored",
+      },
     },
     grep = {
       rg_opts = "--column --line-number --no-heading --color=always --smart-case "
         .. "--max-columns=4096 --hidden --sort=path "
         .. rg_exclude
         .. " -e",
-      fzf_opts = { ["--tiebreak"] = "index" },
+      headers = false,
+      fzf_opts = {
+        ["--tiebreak"] = "index",
+        ["--footer"] = "alt-h hidden · alt-i ignored · ctrl-g fuzzy/regex",
+      },
     },
   },
 }
