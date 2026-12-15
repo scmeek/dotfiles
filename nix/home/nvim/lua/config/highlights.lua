@@ -20,9 +20,6 @@ function M.setup()
     restyle("Comment", { italic = true, bold = false })
     restyle("@comment.documentation", { italic = true, bold = true }, "Comment")
     restyle("@string.documentation", { italic = true, bold = true }, "String")
-
-    vim.api.nvim_set_hl(0, "MultiCursor", { link = "Visual" })
-    vim.api.nvim_set_hl(0, "MultiCursorMain", { link = "IncSearch" })
   end
 
   vim.api.nvim_create_autocmd("ColorScheme", {

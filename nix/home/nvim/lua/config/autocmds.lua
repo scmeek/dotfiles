@@ -44,9 +44,14 @@ autocmd("RecordingEnter", {
 autocmd("FileType", {
   group = vim.api.nvim_create_augroup("Disable spell", { clear = true }),
   pattern = {
+    -- ui2 message/cmdline buffers
+    "cmd",
+    "dialog",
+    "msg",
+    "pager",
+
     "gitignore",
     "lspinfo",
-    "noice",
     "nvcheatsheet",
     "nvdash",
     "NvimTree",

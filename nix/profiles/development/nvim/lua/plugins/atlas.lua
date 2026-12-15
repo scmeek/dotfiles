@@ -12,7 +12,7 @@ return {
         atlas = true,
         diff = true,
       },
-      picker = "snacks",
+      picker = "fzf-lua",
       listed_buffer = true,
     },
 

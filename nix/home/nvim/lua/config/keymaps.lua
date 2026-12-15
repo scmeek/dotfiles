@@ -31,8 +31,21 @@ map("n", "gT", ":bp<CR>", { desc = "Move to previous buffer" })
 map("v", "H", "^", { desc = "Move to start of line" })
 map("v", "L", "$", { desc = "Move to end of line" })
 
+-- Macros (built-in multicursor took over Q)
+map("n", "gq", function()
+  local reg = vim.fn.reg_recorded()
+  return reg == "" and "" or ("@" .. reg)
+end, { expr = true, desc = "Replay last macro" })
+map("x", "gq", function()
+  local reg = vim.fn.reg_recorded()
+  if reg == "" then
+    return ""
+  end
+  return ":normal! @" .. reg .. "<CR>"
+end, { expr = true, silent = true, desc = "Replay last macro on lines" })
+
 -- Text
-map("n", "<leader>vw", "ggVG", { desc = "Window" })
+map("n", "<leader>vw", "vag", { remap = true, desc = "Window" })
 map("n", "gp", "`[v`]", { desc = "Re-select pasted text" })
 map("n", "Y", "y$", { desc = "Yank rest of line" })
 map("v", "Y", "Ygv<Esc>", { desc = "Yank" })
