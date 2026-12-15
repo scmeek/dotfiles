@@ -17,7 +17,7 @@ return {
         explorer = {
           hidden = true,
           ignored = false,
-          layout = { layout = { position = "right" } },
+          layout = { layout = { position = "right", width = 50 } },
         },
       },
     },
