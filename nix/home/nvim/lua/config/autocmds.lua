@@ -41,6 +41,24 @@ autocmd("RecordingEnter", {
   end,
 })
 
+-- Close the snacks explorer when quitting the last editor window.
+autocmd("QuitPre", {
+  group = vim.api.nvim_create_augroup("Quit with explorer", { clear = true }),
+  callback = function()
+    local wins = vim.tbl_filter(function(win)
+      return vim.api.nvim_win_get_config(win).relative == ""
+    end, vim.api.nvim_tabpage_list_wins(0))
+    local snacks = vim.tbl_filter(function(win)
+      return vim.bo[vim.api.nvim_win_get_buf(win)].filetype:match("^snacks_")
+    end, wins)
+    if #wins - #snacks == 1 then
+      for _, win in ipairs(snacks) do
+        vim.api.nvim_win_close(win, true)
+      end
+    end
+  end,
+})
+
 autocmd("FileType", {
   group = vim.api.nvim_create_augroup("Disable spell", { clear = true }),
   pattern = {
