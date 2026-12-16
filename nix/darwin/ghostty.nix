@@ -15,8 +15,9 @@
           background-opacity = 0.96;
           confirm-close-surface = false;
           font-family = "MonaspiceNe Nerd Font";
-          font-style = "ExtraLight";
           font-family-italic = "MonaspiceRn Nerd Font";
+          font-size = 15;
+          font-style = "ExtraLight";
           font-style-italic = "Light";
           font-family-bold-italic = "MonaspiceXe Nerd Font";
           font-style-bold-italic = "Light";
