@@ -1,5 +1,105 @@
 { config, lib, ... }:
 
+let
+  # Starship defaults with bold removed
+  noBold =
+    lib.mapAttrs (_: style: { inherit style; }) {
+      aws = "yellow";
+      azure = "blue";
+      buf = "blue";
+      c = "149";
+      cmake = "blue";
+      cmd_duration = "yellow";
+      cobol = "blue";
+      conda = "green";
+      container = "red dimmed";
+      cpp = "149";
+      crystal = "red";
+      daml = "cyan";
+      dart = "blue";
+      deno = "green";
+      directory = "cyan";
+      docker_context = "blue";
+      dotnet = "blue";
+      elixir = "purple";
+      elm = "cyan";
+      erlang = "red";
+      fennel = "green";
+      fossil_branch = "purple";
+      gcloud = "blue";
+      git_branch = "purple";
+      git_commit = "green";
+      git_state = "yellow";
+      git_status = "red";
+      gradle = "bright-cyan";
+      guix_shell = "yellow";
+      haskell = "purple";
+      haxe = "fg:202";
+      helm = "white";
+      hg_branch = "purple";
+      hostname = "green dimmed";
+      jobs = "blue";
+      julia = "purple";
+      kotlin = "blue";
+      kubernetes = "cyan";
+      localip = "yellow";
+      lua = "blue";
+      memory_usage = "white dimmed";
+      meson = "blue";
+      nim = "yellow";
+      nix_shell = "blue";
+      ocaml = "yellow";
+      opa = "blue";
+      openstack = "yellow";
+      os = "white";
+      package = "208";
+      perl = "149";
+      php = "147";
+      pijul_channel = "purple";
+      pixi = "yellow";
+      pulumi = "5";
+      purescript = "white";
+      python = "yellow";
+      raku = "149";
+      red = "red";
+      rlang = "blue";
+      ruby = "red";
+      rust = "red";
+      scala = "red";
+      shell = "white";
+      shlvl = "yellow";
+      singularity = "blue dimmed";
+      solidity = "blue";
+      spack = "blue";
+      status = "red";
+      sudo = "blue";
+      swift = "202";
+      terraform = "105";
+      time = "yellow";
+      vagrant = "cyan";
+      vcsh = "yellow";
+      vlang = "blue";
+      zig = "yellow";
+    }
+    // {
+      git_metrics = {
+        added_style = "green";
+        deleted_style = "red";
+      };
+      golang = {
+        style = "cyan";
+        not_capable_style = "red";
+      };
+      nodejs = {
+        style = "green";
+        not_capable_style = "red";
+      };
+      username = {
+        style_root = "red";
+        style_user = "yellow";
+      };
+    };
+in
 {
   home.sessionVariables.STARSHIP_CACHE = "${config.xdg.dataHome}/starship/cache";
 
@@ -7,13 +107,42 @@
     enable = true;
     enableZshIntegration = true;
 
-    settings = {
+    settings = lib.recursiveUpdate noBold {
       add_newline = false;
       command_timeout = 1000;
       continuation_prompt = "▸▹ ";
       scan_timeout = 100;
       format = lib.concatStrings [
-        "($nix_shell$container$fill$cmd_duration$git_metrics$time \n)"
+        "("
+        "($nix_shell )"
+        "$container"
+        "$singularity"
+        "$kubernetes"
+        "$directory"
+        "$vcsh"
+        "$fossil_branch"
+        "$git_branch"
+        "$git_metrics"
+        "$git_commit"
+        "$git_state"
+        "$git_status"
+        "$hg_branch"
+        "$pijul_channel"
+        "$docker_context"
+        "$helm"
+        "$pulumi"
+        "$terraform"
+        "$vagrant"
+        "$memory_usage"
+        "$aws"
+        "$gcloud"
+        "$openstack"
+        "$azure"
+        "$custom"
+        "$status"
+        "$os"
+        "$battery"
+        "$fill$cmd_duration$time \n)"
         "$username"
         "$hostname"
         "$localip"
@@ -25,18 +154,6 @@
         "$sudo "
       ];
       right_format = lib.concatStrings [
-        "$singularity"
-        "$kubernetes"
-        "$directory"
-        "$vcsh"
-        "$fossil_branch"
-        "$git_branch"
-        "$git_commit"
-        "$git_state"
-        "$git_status"
-        "$hg_branch"
-        "$pijul_channel"
-        "$docker_context"
         "$package"
         "$c"
         "$cpp"
@@ -54,7 +171,6 @@
         "$guix_shell"
         "$haskell"
         "$haxe"
-        "$helm"
         "$java"
         "$julia"
         "$kotlin"
@@ -66,7 +182,6 @@
         "$opa"
         "$perl"
         "$php"
-        "$pulumi"
         "$purescript"
         "$python"
         "$raku"
@@ -77,34 +192,23 @@
         "$scala"
         "$solidity"
         "$swift"
-        "$terraform"
         "$vlang"
-        "$vagrant"
         "$zig"
         "$buf"
         "$conda"
         "$pixi"
         "$meson"
         "$spack"
-        "$memory_usage"
-        "$aws"
-        "$gcloud"
-        "$openstack"
-        "$azure"
         "$crystal"
-        "$custom"
-        "$status"
-        "$os"
-        "$battery "
       ];
       fill = {
         symbol = " ";
       };
       character = {
         format = "$symbol";
-        success_symbol = "[\\$](bold green)";
-        error_symbol = "[\\$](bold red)";
-        vimcmd_symbol = "[■](bold green)";
+        success_symbol = "[\\$](green)";
+        error_symbol = "[\\$](red)";
+        vimcmd_symbol = "[■](green)";
         vimcmd_replace_one_symbol = "◌";
         vimcmd_replace_symbol = "□";
         vimcmd_visual_symbol = "▼";
@@ -126,7 +230,7 @@
       directory = {
         home_symbol = "󰠧 ";
         truncation_length = 2;
-        truncation_symbol = "  ";
+        truncation_symbol = " ";
         read_only = "  ";
         use_os_path_sep = true;
         format = "[$path]($style)[$read_only]($read_only_style)";
@@ -151,8 +255,8 @@
       };
       time = {
         disabled = false;
-        format = "[    $time]($style)";
-        time_format = "%R";
+        format = "[   $time]($style)";
+        time_format = "%-I:%M%P";
         utc_time_offset = "local";
       };
       battery = {
@@ -173,7 +277,7 @@
       };
       git_metrics = {
         disabled = false;
-        format = "(  [▴ $added]($added_style))([▿ $deleted]($deleted_style))";
+        format = "(  [▴$added]($added_style))( [▿$deleted]($deleted_style))";
         ignore_submodules = true;
       };
       git_status = {
