@@ -16,7 +16,7 @@
           confirm-close-surface = false;
           font-family = "MonaspiceNe Nerd Font";
           font-family-italic = "MonaspiceRn Nerd Font";
-          font-size = 15;
+          font-size = 14.5;
           font-style = "ExtraLight";
           font-style-italic = "Light";
           font-family-bold-italic = "MonaspiceXe Nerd Font";
