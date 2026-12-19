@@ -63,5 +63,6 @@
     "qflipper"
     "transmission"
     "virtualbox"
+    "wacom-tablet"
   ];
 }
