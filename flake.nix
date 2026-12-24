@@ -7,6 +7,11 @@
       flake = false;
     };
 
+    dotmatrix-font = {
+      url = "github:Gissio/font_DotMatrix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     ghostty-shaders = {
       url = "github:hackrdotsh/ghostty-shaders";
       flake = false;
@@ -97,6 +102,7 @@
           home-manager.darwinModules.home-manager
           nix-homebrew.darwinModules.nix-homebrew
           { home-manager.sharedModules = [ homeArgs ]; }
+          { _module.args = { inherit (inputs) dotmatrix-font; }; }
           ./nix/hosts/S-MBA
         ];
       };

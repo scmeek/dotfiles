@@ -1,8 +1,6 @@
 { pkgs, ... }:
 
 {
-  fonts.packages = [ pkgs.nerd-fonts.monaspace ];
-
   homebrew.casks = [ "ghostty@tip" ];
 
   home-manager.sharedModules = [

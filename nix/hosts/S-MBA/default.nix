@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  dotmatrix-font,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
@@ -42,12 +47,16 @@
         '';
       };
     in
-    [ openmono ]
+    [
+      dotmatrix-font.packages.${pkgs.stdenv.hostPlatform.system}.dotmatrix-code
+      openmono
+    ]
     ++ (with pkgs.nerd-fonts; [
       fira-code
       fira-mono
       hack
       iosevka
+      monaspace
       sauce-code-pro
       terminess-ttf
       victor-mono
