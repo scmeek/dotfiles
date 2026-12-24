@@ -4,8 +4,8 @@ return {
     terminal = {
       win = {
         position = "float",
-        width = 0.95,
-        height = 0.95,
+        width = 0.975,
+        height = 0.975,
         border = "rounded",
       },
     },
