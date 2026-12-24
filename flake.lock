@@ -33,6 +33,22 @@
         "type": "github"
       }
     },
+    "ghostty-shaders": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793726678,
+        "narHash": "sha256-ixShV7afxxD1k9+gCeLBTfsGGxHuNZjKM5OwAkdtiqw=",
+        "owner": "hackrdotsh",
+        "repo": "ghostty-shaders",
+        "rev": "6b3e4d1c88e62989e5fa626a9fa59b4a8664ce6f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hackrdotsh",
+        "repo": "ghostty-shaders",
+        "type": "github"
+      }
+    },
     "gitalias": {
       "flake": false,
       "locked": {
@@ -126,6 +142,7 @@
     "root": {
       "inputs": {
         "db9s": "db9s",
+        "ghostty-shaders": "ghostty-shaders",
         "gitalias": "gitalias",
         "home-manager": "home-manager",
         "nix-darwin": "nix-darwin",

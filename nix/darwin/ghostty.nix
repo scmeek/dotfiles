@@ -6,6 +6,15 @@
   homebrew.casks = [ "ghostty@tip" ];
 
   home-manager.sharedModules = [
+    (
+      { ghostty-shaders, ... }:
+      {
+        xdg.configFile."ghostty/shaders".source = ghostty-shaders;
+        xdg.configFile."ghostty/bloom.glsl".source = pkgs.runCommand "bloom.glsl" { } ''
+          substitute ${ghostty-shaders}/bloom.glsl $out --replace-fail "c * 0.2;" "c * 0.04;"
+        '';
+      }
+    )
     {
       programs.ghostty = {
         enable = true;
@@ -14,6 +23,7 @@
         settings = {
           background-opacity = 0.96;
           confirm-close-surface = false;
+          # custom-shader = "~/.config/ghostty/bloom.glsl";
           font-family = "MonaspiceNe Nerd Font";
           font-family-italic = "MonaspiceRn Nerd Font";
           font-size = 14.5;

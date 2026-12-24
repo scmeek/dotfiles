@@ -7,6 +7,11 @@
       flake = false;
     };
 
+    ghostty-shaders = {
+      url = "github:hackrdotsh/ghostty-shaders";
+      flake = false;
+    };
+
     gitalias = {
       url = "github:GitAlias/gitalias";
       flake = false;
@@ -51,6 +56,7 @@
       homeArgs._module.args = {
         inherit (inputs)
           db9s
+          ghostty-shaders
           gitalias
           swipe-spoon
           wtfi2
