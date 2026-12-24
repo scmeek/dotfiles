@@ -20,7 +20,7 @@ in
   config = {
     programs.opencode = {
       enable = true;
-      rules = ''
+      context = ''
         - Never read, search, or run commands in directories outside the current
           working directory without first asking the user for permission.
         - WorkingStyle: Keep contributions small, separate, and easy to understand.
