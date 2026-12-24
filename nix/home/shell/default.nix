@@ -85,6 +85,8 @@
   home.sessionVariables = {
     EDITOR = "nvim";
     VISUAL = "nvim";
+    # Drop vimgolf's leading -Z flag, which nvim rejects
+    GOLFVIM = ''sh -c 'shift; exec nvim \"\$@\"' nvim'';
     MANPAGER = "sh -c 'col -bx | bat --language=man'";
     PYTHON_HISTORY = "${config.xdg.cacheHome}/python_history";
   };

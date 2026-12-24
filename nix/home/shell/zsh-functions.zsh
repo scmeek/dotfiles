@@ -90,6 +90,12 @@ _dc() {
 
 compdef _dc dc
 
+vg() {
+  local id="${1:-$(curl -fsSL "https://www.vimgolf.com/?page=$((RANDOM % 13 + 1))" | grep -oE 'challenges/[0-9a-fv]{24}' | cut -d/ -f2 | shuf -n 1)}"
+  echo "https://www.vimgolf.com/challenges/$id"
+  vimgolf put "$id"
+}
+
 git_changed_most() {
   git log --format=format: --name-only --since="1 year ago" | sort | uniq -c | sort -nr | head -20
 }

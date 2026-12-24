@@ -42,6 +42,7 @@
       typtea
       unbound
       unzip
+      vimgolf
       wget
       yt-dlp
       zbar
