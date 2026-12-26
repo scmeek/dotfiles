@@ -21,8 +21,10 @@ in
     programs.opencode = {
       enable = true;
       context = ''
-        - Never read, search, or run commands in directories outside the current
+        - CORE: Never read, search, or run commands in directories outside the current
           working directory without first asking the user for permission.
+        - CORE: Never install, download or launch anything without asking.
+        - CORE: Never change local system state.
         - WorkingStyle: Keep contributions small, separate, and easy to understand.
         - WorkingStyle: Never act on your own. Do only what the user has asked for.
         - WorkingStyle: When in doubt, stop and ask. You can always come back for more
