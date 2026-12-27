@@ -8,8 +8,8 @@
       { ghostty-shaders, ... }:
       {
         xdg.configFile."ghostty/shaders".source = ghostty-shaders;
-        xdg.configFile."ghostty/bloom.glsl".source = pkgs.runCommand "bloom.glsl" { } ''
-          substitute ${ghostty-shaders}/bloom.glsl $out --replace-fail "c * 0.2;" "c * 0.04;"
+        xdg.configFile."ghostty/mnoise.glsl".source = pkgs.runCommand "mnoise.glsl" { } ''
+          substitute ${ghostty-shaders}/mnoise.glsl $out --replace-fail "ghosttyCol.rgb +" "ghosttyCol.rgb + 0.375 *"
         '';
       }
     )
@@ -19,9 +19,10 @@
         package = null;
         enableZshIntegration = false;
         settings = {
+          background = "#0D1B2A";
           background-opacity = 0.96;
           confirm-close-surface = false;
-          # custom-shader = "~/.config/ghostty/bloom.glsl";
+          custom-shader = "~/.config/ghostty/mnoise.glsl";
           font-family = "MonaspiceNe Nerd Font";
           font-family-italic = "MonaspiceRn Nerd Font";
           font-size = 14.5;
