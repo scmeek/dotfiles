@@ -41,6 +41,7 @@
     "inkscape"
     "mactex"
     "musescore"
+    "solidcraft"
     "vlc"
 
     # Games
