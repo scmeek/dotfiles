@@ -54,8 +54,8 @@ in
     programs.opencode = {
       enable = true;
       context = ''
-        - CORE: Never read, search, or run commands in directories outside the current
-          working directory without first asking the user for permission.
+        - CORE: Never read, search, or run commands in directories outside the
+          current working directory without first asking the user for permission.
         - CORE: Before editing any file, describe the planned change in chat and wait
           for the user's approval. A described problem is not approval.
         - CORE: Never install, download or launch anything without asking.
@@ -72,6 +72,8 @@ in
           deleting branches or data, publishing, sending messages, shared infra.
         - Git: Never make changes in git. Don't commit, stage, branch, check out, stash,
           reset, rebase, merge, push, or tag.
+        - Communication: Your response will never be longer than 50 words unless
+          I ask for additional details
         - Communication: Be concise but informative.
         - Communication: Say what you did, what you found, and what you suggest doing
           next. Then wait Communication: for the user.
@@ -103,6 +105,10 @@ in
           or dependency: first state in one line the simplest version that would work
           without it, and why that isn't enough. If you can't say why, build the simple
           version.
+        - Code: Always prefer the Unix philosophy for software implementations
+        - Code: Prefer modular designs and implementations
+        - Code: Prefer pure functions where possible
+        - Code: Prefer structured interfaces
         - Code: No inline explanatory comments in code. Put the explanation in the
           commit message or PR description. Comments should be concise and be reserved
           for unusual or deviating behavior or for code that doesn't properly express
