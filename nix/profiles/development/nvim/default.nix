@@ -26,13 +26,10 @@ in
   };
 
   home.packages = with pkgs; [
-    chafa
     ghostscript
     mermaid-cli
     rustupWithAnalyzer
     texliveSmall
-    ueberzugpp
-    viu
   ];
 
   programs.neovim.extraPackages = with pkgs; [

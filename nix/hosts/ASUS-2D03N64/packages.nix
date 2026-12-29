@@ -41,6 +41,7 @@ in
 {
   home.packages = with pkgs; [
     awscli2
+    chafa
     k9s
     kubectl
     kubernetes-helm
