@@ -239,6 +239,9 @@ in
       };
     };
 
+    # The claude-agent provider runs Claude Code under the user's own login.
+    home.packages = lib.optional (lib.elem "claude-agent" opencodeProviders) pkgs.claude-code;
+
     programs.zsh.shellAliases.oc = "opencode";
   };
 }

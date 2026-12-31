@@ -12,6 +12,7 @@ Intended for macOS and Linux.
 - `nix/profiles/<profile>`: opt-in feature sets
   - `default.nix`: home-manager
   - `darwin.nix`: home-manager, macOS only
+  - `linux.nix`: home-manager, Linux only
   - `darwin-system.nix`: nix-darwin
 - `nix/hosts/<host>`: per-machine composition of the above
 - `nix/packages`: packages not available in nixpkgs

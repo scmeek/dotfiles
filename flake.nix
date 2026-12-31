@@ -84,6 +84,11 @@
           homeArgs
           ./nix/hosts/ASUS-2D03N64
         ];
+
+        s-mba-nixos.imports = [
+          homeArgs
+          ./nix/hosts/s-mba-nixos
+        ];
       };
 
       formatter.aarch64-darwin = nixpkgs.legacyPackages.aarch64-darwin.nixfmt;
