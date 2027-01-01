@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, zen-browser, ... }:
 
 {
   imports = [
@@ -8,4 +8,6 @@
   ];
 
   dotfiles.opencode.providers = [ "claude-agent" ];
+
+  home.packages = [ zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default ];
 }

@@ -170,7 +170,8 @@
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs",
         "swipe-spoon": "swipe-spoon",
-        "wtfi2": "wtfi2"
+        "wtfi2": "wtfi2",
+        "zen-browser": "zen-browser"
       }
     },
     "swipe-spoon": {
@@ -206,6 +207,29 @@
       "original": {
         "owner": "kanywst",
         "repo": "wtfi2",
+        "type": "github"
+      }
+    },
+    "zen-browser": {
+      "inputs": {
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798790159,
+        "narHash": "sha256-nw4cMk33SaaZe7dyF2A/kwyNP9iNGBRfdK/o9Lsjd4U=",
+        "owner": "0xc000022070",
+        "repo": "zen-browser-flake",
+        "rev": "5010e32623de48a08797e7d3f2993af0e61970f3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "0xc000022070",
+        "repo": "zen-browser-flake",
         "type": "github"
       }
     }
