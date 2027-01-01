@@ -21,9 +21,9 @@ _status_rule_precmd() {
   if ((! _status_rule_pending)); then
     print -P "\n%F{8}${line}%f"
   elif ((exit_code == 0)); then
-    print -P "%F{green}${line}%f"
+    print -P "\n%F{green}${line}%f"
   else
-    print -P "%B%F{red}${line}%f%b"
+    print -P "\n%B%F{red}${line}%f%b"
   fi
 
   _status_rule_pending=0
