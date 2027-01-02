@@ -18,6 +18,8 @@ let
   planDir = "${config.home.homeDirectory}/.opencode/plan";
   opencodeTmp =
     if pkgs.stdenv.hostPlatform.isDarwin then "/private/var/folders/*/T/opencode" else "/tmp/opencode";
+  claudeTmp =
+    if pkgs.stdenv.hostPlatform.isDarwin then "/private/var/folders/*/T/claude-*" else "/tmp/claude-*";
   # MCP actions are <server>_<tool>, so the pattern also matches external_directory.
   mcpPermissions = [
     (ask "*_*" "*")
@@ -172,6 +174,7 @@ in
         ++ [ (toolPolicy "deny" "external_directory:*") ]
         ++ map (dir: toolPolicy "allow" "external_directory:${dir}/*") [
           opencodeTmp
+          claudeTmp
           "/nix/store"
           config.xdg.configHome
           planDir
